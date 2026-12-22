@@ -1,0 +1,81 @@
+.demo .reportHead h1 {font-size:14px;letter-spacing:.05em;color:#466074;text-align:left}
+.hostTitle {font-size:clamp(24px,3vw,36px);font-weight:750;letter-spacing:-.04em}
+.demo .gradeHero {background:#102d40;color:white;border:0;padding:28px 32px;gap:24px}
+.gradeHero p,.gradeHero .scoreMath summary {color:#d2e8ed}
+.gradeHero .submitted {color:white;font-weight:650;font-size:18px;margin:10px 0}
+.gradeHero .problem p,.gradeHero .points p {color:#34495e}
+.gradeHero .points {background:white;color:#123342;border-radius:8px;padding:10px}
+.gradeHero .scoreMath {border-color:#527080}
+.gradeHero>div:first-child {flex:1;min-width:0}
+.gradePanel {display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.gradePanel h2 {font-size:21px;margin:0 0 6px}
+.gradeTile {display:grid;place-items:center;background:#087966;border-radius:14px;padding:14px 20px;min-width:125px}
+.gradeTile span {font-size:62px;font-weight:800;line-height:1.14}
+.gradeTile small,.siteStrip small {font-size:10px;font-weight:700;letter-spacing:.12em}
+.gradeTile[data-band=B] {background:#195caa}
+.gradeTile[data-band=C] {background:#92520a}
+.gradeTile[data-band=F] {background:#a72a3c}
+.gradeTile[data-band=P] {background:#54667b}
+.ladder {display:flex;gap:3px;margin-top:13px}
+.ladder span {background:#284859;flex:1;text-align:center;padding:4px;color:#d6e6ed;border-radius:4px;font-size:12px}
+.ladder [aria-current] {background:white;color:#102d40;font-weight:800}
+.demo .totals {gap:0;background:white;border-radius:16px;border:1px solid #dae5ed;overflow:hidden}
+.demo .totals .box {text-align:center;border:none;box-shadow:none;border-radius:0;padding:18px 6px;--ink:#3465ab}
+.totals .box:nth-child(2){--ink:#008467!important}
+.totals .box:nth-child(3){--ink:#bd3b32!important}
+.totals .box:nth-child(4){--ink:#bf7606!important}
+.totals .box:nth-child(5){--ink:#3465ab!important}
+
+.gauge {position:relative;display:grid;place-items:center;width:86px;height:86px;margin:auto auto -8px;background:conic-gradient(from 225deg,var(--ink) var(--extent),#e5edf1 0 270deg,transparent 0);border-radius:50%}
+.gauge strong {background:white;border-radius:50%;width:74px;line-height:74px}
+.demo .siteInfo {padding:0;margin:20px 0}
+.siteStrip,.dialogBar {display:flex;justify-content:space-between;gap:18px;align-items:center}
+.siteStrip {background:white;padding:22px;border:1px solid #ccdce3;border-radius:14px;margin-bottom:18px;flex-wrap:wrap}
+.siteStrip div {flex:1;min-width:min(180px,100%)}
+.siteStrip small {color:#496476;display:block;margin-bottom:6px}
+.siteDialog {margin:auto;border:0;border-radius:18px;padding:0 28px 24px;width:min(720px,94vw);max-height:85dvh;overflow:auto;color:#10243b;overscroll-behavior:contain}
+.siteDialog::backdrop {background:#081f32a6}
+.dialogBar {position:sticky;top:0;background:white;padding:18px 0;border-bottom:1px solid #dce5eb}
+.dialogBar h2 {margin:0}
+.siteDialog dl>div {grid-template-columns:1fr 2fr;gap:12px}
+.siteDialog dt {color:#375568}
+.scopeNote {margin-top:18px;font-size:13px}
+@media(max-width:650px){
+.demo .gradeHero {padding:18px}
+.gradePanel {gap:14px}
+.gradePanel>div:last-child {width:100%}
+.gradeTile {min-width:98px}
+.demo .totals {grid-template-columns:repeat(3,1fr)}
+.demo .totals .gauge {width:72px;height:72px}
+.demo .totals .gauge strong {width:60px;line-height:60px}
+.siteDialog {padding:0 15px 18px}
+.siteDialog dl>div {grid-template-columns:1fr;gap:0}
+}
+
+.demo .gradeHero p { color:#d2e8ed }
+.demo .gradeHero .points p,.demo .gradeHero .problem p { color:#34495e }
+.gradeTile small,.siteStrip small { background:transparent; padding:0 }
+.demo .siteInfo { padding:0 }
+.ladder span { white-space:nowrap; padding:5px 1px }
+
+.findingHead {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:32px 0 10px}
+.findingHead h2 {margin:0}
+.findingHead button {color:#006750;font-weight:630;padding:8px}
+.findingHead button:hover {text-decoration:underline}
+.demo .filters {position:sticky;top:0;z-index:2;background:#f5f8fb;padding:10px 4px;margin:0 0 14px;border-bottom:1px solid #d9e4eb;gap:7px}
+.demo .groupBox :is(summary,button,h3,a) {scroll-margin-top:100px}
+.emptyFindings {text-align:center;padding:24px}
+.detailTabs {display:grid;grid-template-columns:repeat(4,auto);gap:4px;margin:14px 0;background:#eef3f7;padding:5px;border-radius:12px}
+.detailTabs button {padding:10px 4px;font-weight:610;font-size:14px;color:#32465a;border-radius:9px}
+.detailTabs button[aria-selected=true] {color:white;background:#006953}
+.siteDialog [role=tabpanel] {min-height:80px;overflow-wrap:anywhere}
+.siteDialog .dialogBar {z-index:1}
+.observation {display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.observation span {font-size:12px;font-weight:660;padding:3px 9px;border-radius:9px;background:#edf2f7;color:#425369}
+.observation [data-status=Completed] {background:#dcf8ee;color:#00644e}
+.observation [data-status=Unavailable],.demo .tag[data-state=Unavailable] {background:#fff0d7;color:#834000}
+@media(max-width:720px) {
+  .detailTabs {grid-template-columns:1fr 1fr}
+  .demo .filters {flex-wrap:nowrap;overflow-x:auto}
+  .demo .filters button {white-space:nowrap;flex:none}
+}

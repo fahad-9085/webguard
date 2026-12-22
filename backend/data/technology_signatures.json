@@ -1,0 +1,235 @@
+{
+  "comment": "Simple fingerprint signatures written for WebGuard. Each signature checks headers, HTML, script/style URLs, meta generator or cookie names. Versions are only reported when a version pattern actually matches; they are never guessed.",
+  "signatures": [
+    {
+      "category": "CMS",
+      "confidence": "High",
+      "generator_pattern": "WordPress\\s*([0-9.]+)?",
+      "html_patterns": [
+        "/wp-content/",
+        "/wp-includes/"
+      ],
+      "name": "WordPress"
+    },
+    {
+      "category": "CMS",
+      "confidence": "High",
+      "generator_pattern": "Joomla!\\s*-?\\s*([0-9.]+)?",
+      "html_patterns": [
+        "/media/jui/",
+        "Joomla!"
+      ],
+      "name": "Joomla"
+    },
+    {
+      "category": "CMS",
+      "confidence": "High",
+      "generator_pattern": "Drupal\\s*([0-9.]+)?",
+      "header_patterns": {
+        "x-generator": "Drupal"
+      },
+      "html_patterns": [
+        "/sites/default/files/",
+        "drupal-settings-json"
+      ],
+      "name": "Drupal"
+    },
+    {
+      "category": "Frontend",
+      "confidence": "Medium",
+      "html_patterns": [
+        "data-reactroot",
+        "react.production.min.js",
+        "react.development.js"
+      ],
+      "name": "React",
+      "script_pattern": "react(?:\\.production|\\.development)?(?:\\.min)?\\.js",
+      "version_pattern": "react[@/-]([0-9]+\\.[0-9]+\\.[0-9]+)"
+    },
+    {
+      "category": "Frontend",
+      "confidence": "High",
+      "html_patterns": [
+        "ng-version=",
+        "angular.min.js"
+      ],
+      "name": "Angular",
+      "version_pattern": "ng-version=\"([0-9.]+)\""
+    },
+    {
+      "category": "Frontend",
+      "confidence": "Medium",
+      "html_patterns": [
+        "vue.global",
+        "vue.min.js",
+        "data-v-"
+      ],
+      "name": "Vue.js",
+      "script_pattern": "vue(?:\\.global|\\.runtime)?(?:\\.prod)?(?:\\.min)?\\.js",
+      "version_pattern": "vue[@/-]([0-9]+\\.[0-9]+\\.[0-9]+)"
+    },
+    {
+      "category": "Frontend",
+      "confidence": "High",
+      "html_patterns": [
+        "bootstrap.min.css",
+        "bootstrap.min.js",
+        "bootstrap.bundle"
+      ],
+      "name": "Bootstrap",
+      "version_pattern": "bootstrap[@/-]([0-9]+\\.[0-9]+\\.[0-9]+)"
+    },
+    {
+      "category": "JavaScript Library",
+      "confidence": "High",
+      "html_patterns": [],
+      "name": "jQuery",
+      "script_pattern": "jquery(?:-[0-9.]+)?(?:\\.min)?\\.js",
+      "version_pattern": "jquery[-/@]([0-9]+\\.[0-9]+\\.[0-9]+)"
+    },
+    {
+      "category": "Backend",
+      "confidence": "High",
+      "cookie_names": [
+        "PHPSESSID"
+      ],
+      "header_patterns": {
+        "x-powered-by": "PHP"
+      },
+      "name": "PHP",
+      "version_pattern": "PHP/([0-9.]+)"
+    },
+    {
+      "category": "Backend",
+      "confidence": "High",
+      "cookie_names": [
+        "ASP.NET_SessionId"
+      ],
+      "header_patterns": {
+        "x-aspnet-version": ".",
+        "x-powered-by": "ASP\\.NET"
+      },
+      "name": "ASP.NET"
+    },
+    {
+      "category": "Backend",
+      "confidence": "Medium",
+      "cookie_names": [
+        "csrftoken",
+        "django_language"
+      ],
+      "html_patterns": [
+        "csrfmiddlewaretoken"
+      ],
+      "name": "Django"
+    },
+    {
+      "category": "Backend",
+      "confidence": "Medium",
+      "header_patterns": {
+        "server": "Werkzeug"
+      },
+      "name": "Flask"
+    },
+    {
+      "category": "Backend",
+      "confidence": "Medium",
+      "cookie_names": [
+        "laravel_session",
+        "XSRF-TOKEN"
+      ],
+      "name": "Laravel"
+    },
+    {
+      "category": "Backend",
+      "confidence": "High",
+      "header_patterns": {
+        "x-powered-by": "Express"
+      },
+      "name": "Express"
+    },
+    {
+      "category": "Web Server",
+      "confidence": "High",
+      "header_patterns": {
+        "server": "Apache"
+      },
+      "name": "Apache",
+      "version_pattern": "Apache/([0-9.]+)"
+    },
+    {
+      "category": "Web Server",
+      "confidence": "High",
+      "header_patterns": {
+        "server": "nginx"
+      },
+      "name": "Nginx",
+      "version_pattern": "nginx/([0-9.]+)"
+    },
+    {
+      "category": "Web Server",
+      "confidence": "High",
+      "header_patterns": {
+        "server": "Microsoft-IIS"
+      },
+      "name": "Microsoft IIS",
+      "version_pattern": "Microsoft-IIS/([0-9.]+)"
+    },
+    {
+      "category": "Web Server",
+      "confidence": "High",
+      "header_patterns": {
+        "server": "LiteSpeed"
+      },
+      "name": "LiteSpeed"
+    },
+    {
+      "category": "CDN / WAF",
+      "confidence": "High",
+      "cookie_names": [
+        "__cf_bm",
+        "cf_clearance"
+      ],
+      "header_patterns": {
+        "cf-ray": ".",
+        "server": "cloudflare"
+      },
+      "name": "Cloudflare"
+    },
+    {
+      "category": "CDN / WAF",
+      "confidence": "Medium",
+      "header_patterns": {
+        "x-fastly-request-id": ".",
+        "x-served-by": "cache-"
+      },
+      "name": "Fastly"
+    },
+    {
+      "category": "CDN / WAF",
+      "confidence": "High",
+      "header_patterns": {
+        "server": "AkamaiGHost",
+        "x-akamai-transformed": "."
+      },
+      "name": "Akamai"
+    },
+    {
+      "category": "CDN / WAF",
+      "confidence": "High",
+      "header_patterns": {
+        "x-sucuri-cache": ".",
+        "x-sucuri-id": "."
+      },
+      "name": "Sucuri WAF"
+    },
+    {
+      "category": "CDN / WAF",
+      "confidence": "Medium",
+      "header_patterns": {
+        "server": "mod_security"
+      },
+      "name": "ModSecurity"
+    }
+  ]
+}

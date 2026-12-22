@@ -1,0 +1,57 @@
+body:has(.toolPage) nav a:first-child {color:inherit}
+body:has(.toolPage) nav a[href="#tools"] {color:#006750}
+.toolPage {padding:clamp(32px,5vw,68px) 0;background:radial-gradient(ellipse at 50% 0,#ddf8ee,transparent 62%),#f5f9fb;text-align:center;min-height:80vh;color:#465970}
+.toolPage .wrap {max-width:1030px}
+.toolPage h1 {margin:0 0 12px;font-size:clamp(34px,5vw,52px);color:#102137}
+.toolGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:34px 0 24px}
+.toolGrid button,.toolInput,.toolOutput {background:white;border-radius:18px;border:1px solid #d9e5e9;box-shadow:0 6px 24px #182f4708}
+.toolGrid button {text-align:left;padding:22px;font-size:14px;transition:box-shadow .2s;min-width:0;height:100%}
+.toolGrid strong {display:block;font-size:18px;letter-spacing:-.03em;margin:18px 0 4px;color:#112640}
+.toolGrid button svg:first-child {padding:10px;background:#dff9ee;color:#006c55;border-radius:12px;display:inline}
+.toolGrid button:nth-child(2) svg:first-child {background:#e8efff;color:#2757ba}
+.toolGrid button:nth-child(3) svg:first-child {background:#f2ecff;color:#7243bd}
+.toolGrid svg+svg {float:right;color:#8194a3}
+.toolGrid [aria-pressed=true],.toolGrid button:hover {border-color:#008164;box-shadow:0 0 0 2px #008164,0 10px 30px #17493910}
+.toolGrid [aria-pressed=true] svg+svg {color:#00775e}
+.toolInput,.toolOutput {padding:clamp(16px,3vw,34px)}
+.toolInput form {margin:0 auto}
+.toolInput #privacy {margin:14px auto 0}
+.toolInput [role=status]:not(:empty),.toolHome {display:flex;align-items:center;justify-content:center;gap:9px;margin:18px auto 0}
+.toolHome,.toolInput button:not(.action),.toolRow a {color:#006952;font-weight:620;font-size:14px}
+.toolInput [role=alert] {margin-top:14px;color:#a93217}
+.toolOutput {text-align:left;overflow-wrap:anywhere;margin-top:24px;scroll-margin:24px}
+.toolOutput h2 {font-size:clamp(20px,3vw,28px);text-align:left;margin:5px 0 7px;color:white}
+.toolBanner {display:flex;align-items:center;gap:20px;padding:24px;border-radius:14px;background:linear-gradient(115deg,#102137,#123e47);color:#e5f3f3;margin-bottom:24px}
+.toolLabel {color:#94e6cd;letter-spacing:.1em;font-weight:700;font-size:12px;text-transform:uppercase}
+.toolGrade {border-radius:16px;background:#e7eff6;color:#26415d;font-size:38px;min-width:88px;line-height:88px;text-align:center;font-weight:750}
+.toolGrade[data-grade^=B],.toolRow [data-state=warning] {background:#fff1d7;color:#894000}
+.toolGrade[data-grade^=C],.toolGrade[data-grade=F],.toolRow [data-state=attention] {background:#ffe4db;color:#9f2a15}
+.toolFacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0;gap:0 24px}
+.toolFacts div,.toolRow {border-bottom:1px solid #dce6ec;padding:14px 0}
+.toolFacts div:last-child {grid-column:1/-1}
+.toolFacts dt,.toolNote {font-size:14px}
+.toolFacts dd {margin-top:6px;font-weight:580;color:#172d45}
+
+.toolNote {margin-top:22px;line-height:1.65}
+.toolOutput label {width:fit-content;font-size:14px}
+.toolRow summary {padding:6px 0;justify-content:start;color:#172d45}
+.toolRow span {margin-left:auto;border-radius:24px;padding:4px 10px;background:#edf3f7;font-size:13px}
+.toolRow svg {flex:none}
+.toolRow p {margin:8px 0}
+@media(min-width:768px) and (max-width:1000px){header nav {gap:14px;font-size:13px}header nav .action {padding:10px}}
+@media(max-width:800px){
+.toolGrid,.toolFacts {grid-template-columns:1fr}
+.toolGrid {gap:10px;margin-top:22px}
+.toolGrid button {padding:14px;font-size:13px}
+.toolGrid strong {font-size:16px;margin:0}
+.toolGrid button svg:first-child {float:left;margin-right:10px}
+.toolBanner {flex-wrap:wrap;padding:16px}
+.toolRow summary {font-size:14px}
+}
+
+.toolInput .action:disabled {cursor:wait;background:#395d65}
+.resetTool {margin-top:12px;padding:5px 12px;text-decoration:underline;text-underline-offset:3px}
+.validity {display:inline-block;padding:3px 10px;border-radius:8px;background:#edf2f7}
+.validity[data-urgency=current] {color:#00634d;background:#dcf7ed}
+.validity[data-urgency=soon] {color:#814600;background:#fff1cc}
+.validity[data-urgency=expired] {color:#9a2716;background:#ffe6df}

@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: ./backend
+    env_file: ./backend/.env
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 96
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"

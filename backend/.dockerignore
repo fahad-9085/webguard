@@ -1,0 +1,16 @@
+**
+!requirements.txt
+!app/
+!app/**/*.py
+!app/*.py
+app/**/__pycache__
+app/**/*.pyc
+app/**/.env*
+!data/
+data/**
+!data/technology_signatures.json
+!data/retirejs/
+data/retirejs/**
+!data/retirejs/jsrepository.json
+!data/retirejs/LICENSE.md
+!data/retirejs/NOTICE.md

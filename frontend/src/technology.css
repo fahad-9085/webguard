@@ -1,0 +1,17 @@
+.techGroups {display:grid;gap:18px;text-align:left}
+.techGroups h4 {margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#496476}
+.techItem {background:#f1f6fa;border:1px solid #dce6ec;border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:14px;color:#465970;overflow-wrap:anywhere}
+.techHead {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.techHead strong {font-size:16px;color:#112640}
+.techHead span {font-weight:620;color:#006952}
+.techHead small {margin-left:auto;color:#496476}
+.techItem p {margin:7px 0 0;line-height:1.55}
+.techItem .techVuln {color:#9c3319;font-weight:600}
+.techItem ul {margin:9px 0 0;padding-left:18px;line-height:1.55}
+.techItem a {color:#006952;font-weight:620}
+@media(max-width:650px){.techHead small{margin-left:0}}
+
+.techGroups > section {padding:0; min-width:0}
+.techGroups {margin-top:16px;gap:12px}
+.techHead svg {flex:none;color:#006952}
+.techItem .techVuln svg {display:inline;vertical-align:text-bottom;margin-right:6px}

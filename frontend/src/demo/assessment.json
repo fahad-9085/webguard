@@ -1,0 +1,121 @@
+{
+  "score": {
+    "grade": "A",
+    "value": 92,
+    "rating": "Excellent configuration",
+    "coverage_percent": 100,
+    "evaluated": 6,
+    "applicable": 6,
+    "active_weight": 100,
+    "deducted": 8.0,
+    "breakdown": [
+      {
+        "category": "transport",
+        "weight": 30,
+        "passed": 1,
+        "evaluated": 1,
+        "unavailable": 0,
+        "earned": 30.0,
+        "deducted": 0.0,
+        "note": null
+      },
+      {
+        "category": "headers",
+        "weight": 30,
+        "passed": 1,
+        "evaluated": 2,
+        "unavailable": 0,
+        "earned": 26.0,
+        "deducted": 4.0,
+        "note": null
+      },
+      {
+        "category": "cookies",
+        "weight": 15,
+        "passed": 1,
+        "evaluated": 2,
+        "unavailable": 0,
+        "earned": 11.0,
+        "deducted": 4.0,
+        "note": null
+      },
+      {
+        "category": "content",
+        "weight": 25,
+        "passed": 1,
+        "evaluated": 1,
+        "unavailable": 0,
+        "earned": 25.0,
+        "deducted": 0.0,
+        "note": null
+      }
+    ],
+    "notice": "WebGuard educational rating only. This is not a security certification."
+  },
+  "recommendations": {
+    "mime": {
+      "id": "mime",
+      "title": "Set an explicit content type policy",
+      "category": "headers",
+      "explanation": "X-Content-Type-Options: Missing",
+      "impact": "Explicit MIME types reduce unexpected content interpretation.",
+      "priority": "Medium",
+      "solution": "Correct MIME types on scripts and styles, then send X-Content-Type-Options: nosniff.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+      "examples": {
+        "Apache": {
+          "placement": "HTTPS virtual host with mod_headers enabled",
+          "code": "Header always set X-Content-Type-Options \"nosniff\"",
+          "documentation": "https://httpd.apache.org/docs/2.4/mod/mod_headers.html",
+          "caution": "Check existing rules to avoid duplicate headers. Incorrect MIME types can block scripts or styles.",
+          "test": "In staging, inspect the X-Content-Type-Options response header. Load scripts and styles and confirm their Content-Type values."
+        },
+        "Nginx": {
+          "placement": "HTTPS server or location block. Check inheritance of other add_header directives.",
+          "code": "add_header X-Content-Type-Options \"nosniff\" always;",
+          "documentation": "https://nginx.org/en/docs/http/ngx_http_headers_module.html",
+          "caution": "Check existing rules to avoid duplicate headers. Incorrect MIME types can block scripts or styles.",
+          "test": "In staging, inspect the X-Content-Type-Options response header. Load scripts and styles and confirm their Content-Type values."
+        },
+        "Express.js": {
+          "placement": "HTTPS application middleware before the routes",
+          "code": "app.use((req, res, next) => {\n  res.set(\"X-Content-Type-Options\", \"nosniff\")\n  next()\n})",
+          "documentation": "https://expressjs.com/en/guide/using-middleware.html",
+          "caution": "Check existing rules to avoid duplicate headers. Incorrect MIME types can block scripts or styles.",
+          "test": "In staging, inspect the X-Content-Type-Options response header. Load scripts and styles and confirm their Content-Type values."
+        },
+        "Flask": {
+          "placement": "Register after creating the Flask app, before it handles requests",
+          "code": "@app.after_request\ndef set_mime_header(response):\n    response.headers[\"X-Content-Type-Options\"] = \"nosniff\"\n    return response",
+          "documentation": "https://flask.palletsprojects.com/en/stable/api/#flask.Flask.after_request",
+          "caution": "Check existing rules to avoid duplicate headers. Incorrect MIME types can block scripts or styles.",
+          "test": "In staging, inspect the X-Content-Type-Options response header. Load scripts and styles and confirm their Content-Type values."
+        },
+        "Django": {
+          "placement": "In your app middleware.py, register its mime_header dotted path in MIDDLEWARE. Prefer built-in settings when already managed by Django.",
+          "code": "def mime_header(get_response):\n    def middleware(request):\n        response = get_response(request)\n        response[\"X-Content-Type-Options\"] = \"nosniff\"\n        return response\n    return middleware",
+          "documentation": "https://docs.djangoproject.com/en/stable/topics/http/middleware/",
+          "caution": "Check existing rules to avoid duplicate headers. Incorrect MIME types can block scripts or styles.",
+          "test": "In staging, inspect the X-Content-Type-Options response header. Load scripts and styles and confirm their Content-Type values."
+        }
+      },
+      "checks": [
+        "X-Content-Type-Options"
+      ]
+    },
+    "cookie": {
+      "id": "cookie",
+      "title": "Review public cookie attributes",
+      "category": "cookies",
+      "explanation": "SameSite: SameSite absent",
+      "impact": "Public cookies may be preferences. Authenticated cookies require separate review.",
+      "priority": "Low",
+      "solution": "Choose SameSite for the required flows, check lifetime and scope, and use Secure over HTTPS. Set HttpOnly when client scripts do not need access.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+      "examples": {},
+      "checks": [
+        "SameSite"
+      ]
+    }
+  }
+}
